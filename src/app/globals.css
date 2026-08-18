@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #f3f0ea;
+  --foreground: #1c2421;
+  --surface: #faf8f4;
+  --border: rgba(28, 36, 33, 0.08);
+  --primary: #1f5c56;
+  --primary-hover: #2a736b;
+  --accent: #c45c3a;
+  --muted: #6b6560;
+}
+
+.dark {
+  --background: #121816;
+  --foreground: #f3f0ea;
+  --surface: #1a221f;
+  --border: rgba(243, 240, 234, 0.1);
+  --primary: #6db5ab;
+  --primary-hover: #8ec9c1;
+  --accent: #e07a58;
+  --muted: #a39e97;
+}
+
+body {
+  color: var(--foreground);
+  background:
+    radial-gradient(ellipse 70% 45% at 100% 0%, rgba(31, 92, 86, 0.07), transparent),
+    radial-gradient(ellipse 50% 35% at 0% 20%, rgba(196, 92, 58, 0.04), transparent),
+    var(--background);
+  background-attachment: fixed;
+}
+
+.dark body {
+  background:
+    radial-gradient(ellipse 60% 40% at 90% 0%, rgba(109, 181, 171, 0.1), transparent),
+    var(--background);
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-ocean px-5 py-2.5 text-sm font-medium text-cream-elev transition hover:bg-ocean-mid focus:outline-none focus:ring-2 focus:ring-ocean/30 disabled:opacity-50;
+  }
+  .btn-accent {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-coral px-5 py-2.5 text-sm font-medium text-white transition hover:bg-coral-hot focus:outline-none focus:ring-2 focus:ring-coral/30 disabled:opacity-50;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-ocean/20 bg-cream-elev px-5 py-2.5 text-sm font-medium text-ocean-navy transition hover:border-ocean/40 hover:bg-white dark:border-white/10 dark:bg-night-soft dark:text-cream dark:hover:bg-night-mist;
+  }
+  .input-field {
+    @apply w-full rounded-xl border border-ocean/20 bg-cream-elev px-3.5 py-2.5 text-sm text-ocean-navy outline-none ring-ocean/30 placeholder:text-stone-soft focus:border-ocean/40 focus:ring-2 dark:border-white/10 dark:bg-night-soft dark:text-cream;
+  }
+  .card-surface {
+    @apply rounded-2xl border border-ocean/10 bg-cream-elev dark:border-white/10 dark:bg-night-soft;
+  }
+  .badge {
+    @apply inline-flex items-center rounded-md bg-ocean/10 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-stone dark:bg-white/10 dark:text-cream/70;
+  }
+  .section-title {
+    @apply font-display tracking-tight text-ocean-navy dark:text-cream;
+  }
+  .eyebrow {
+    @apply text-[11px] font-medium uppercase tracking-[0.2em] text-coral;
+  }
+  .link-accent {
+    @apply font-medium text-ocean transition hover:text-ocean-mid dark:text-ocean-soft;
+  }
+}
